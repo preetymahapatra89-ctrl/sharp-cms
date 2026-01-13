@@ -1,7 +1,6 @@
 import Image from 'next/image';
 import { getSiteSettings } from '../lib/strapi-site-settings';
 import NavMenu from './NavMenu';
-
 const STRAPI_URL = process.env.STRAPI_URL;
 
 export default async function Header() {
@@ -39,7 +38,9 @@ export default async function Header() {
         </div>
 
         {/* MOBILE MENU BUTTON */}
-        <NavMenu />
+        <div className="flex items-center gap-3">
+          <NavMenu />
+        </div>
       </div>
 
       {/* DESKTOP NAV */}

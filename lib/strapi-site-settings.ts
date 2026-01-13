@@ -9,7 +9,6 @@ export async function getSiteSettings(preview = false) {
     const res = await fetch(url, {
       cache: preview ? 'no-store' : 'force-cache',
     });
-    console.log(res);
     if (!res.ok) {
       throw new Error('Failed to fetch site settings');
     }

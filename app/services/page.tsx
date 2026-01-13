@@ -5,7 +5,7 @@ import { Service } from '@/types/Service';
 export default async function ServicesPage() {
   const services: Service[] = await getServices();
   return (
-    <section className="min-h-screen px-6 py-16 bg-gray-50">
+    <section className="min-h-screen px-6 py-16">
       <div className="max-w-6xl mx-auto">
         <h1 className="text-4xl font-bold text-center mb-4">Our Services</h1>
         <p className="text-center text-gray-600 mb-12">
