@@ -5,23 +5,25 @@ import { BlogPosts } from '@/types/BlogPosts';
 interface StrapiResponse<T> {
   data: T[];
 }
+export async function getBlogPosts(page = 1, pageSize = 5, search = '') {
+  const query = new URLSearchParams({
+    'pagination[page]': page.toString(),
+    'pagination[pageSize]': pageSize.toString(),
+    sort: 'publishedAt:desc',
+  });
 
-export async function getBlogPosts(): Promise<BlogPosts[]> {
-  try {
-    const res = await fetch(`${STRAPI_URL}/api/blog-posts-plural?populate=*`, {
-      headers: {
-        Authorization: `Bearer ${STRAPI_API_TOKEN}`,
-      },
-      cache: 'no-store', // or revalidate: 60
-    });
-
-    if (!res.ok) {
-      throw new Error('Failed to fetch blog-posts');
-    }
-    const json: StrapiResponse<BlogPosts> = await res.json();
-    return json.data;
-  } catch (err) {
-    console.log(err);
-    return [];
+  if (search) {
+    query.append('filters[title][$containsi]', search);
   }
+
+  const res = await fetch(`${process.env.STRAPI_URL}/api/blog-posts-plural?${query.toString()}`, {
+    cache: 'no-store',
+  });
+
+  const data = await res.json();
+
+  return {
+    blogs: data.data,
+    pagination: data.meta.pagination,
+  };
 }
