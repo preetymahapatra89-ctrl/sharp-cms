@@ -1,8 +1,9 @@
+import { API_ENDPOINTS } from '../constants/api';
 const STRAPI_URL = process.env.STRAPI_URL;
 
 export async function getMember(documentId: string) {
   try {
-    const res = await fetch(`${STRAPI_URL}/api/team-members-plural/${documentId}?populate=*`, {
+    const res = await fetch(`${STRAPI_URL}${API_ENDPOINTS.MEMBERS}/${documentId}?populate=*`, {
       cache: 'no-store', // or revalidate: 60
     });
 

@@ -1,9 +1,10 @@
+import { API_ENDPOINTS } from '../constants/api';
 const STRAPI_URL = process.env.STRAPI_URL;
 
 export async function getService(slug: string) {
   try {
     const res = await fetch(
-      `${STRAPI_URL}/api/services-plural?filters[slug][$eq]=${slug}&populate=*`,
+      `${STRAPI_URL}${API_ENDPOINTS.SERVICES}?filters[slug][$eq]=${slug}&populate=*`,
       {
         cache: 'no-store', // or revalidate: 60
       }

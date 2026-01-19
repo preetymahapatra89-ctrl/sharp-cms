@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
+import { NAV_ITEMS } from '@/constants/navmenu';
 
 export default function NavMenu() {
   const [open, setOpen] = useState(false);
@@ -27,15 +28,15 @@ export default function NavMenu() {
           aria-label="Mobile navigation"
         >
           <ul className="flex flex-col gap-4">
-            {['/', '/about', '/services', '/blog', '/contact'].map((path, i) => (
+            {NAV_ITEMS.map(({ label, path }) => (
               <li key={path}>
                 <Link
                   href={path}
                   onClick={() => setOpen(false)}
                   className="font-semibold text-blue-800"
-                  aria-label={`Go to ${['Home', 'About', 'Services', 'Blog', 'Contact'][i]} page`}
+                  aria-label={`Go to ${label} page`}
                 >
-                  {['Home', 'About', 'Services', 'Blog', 'Contact'][i]}
+                  {label}
                 </Link>
               </li>
             ))}

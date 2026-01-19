@@ -2,8 +2,9 @@ import Link from 'next/link';
 import { getBlogPosts } from '@/lib/get-blogs';
 import { BlogPosts } from '@/types/BlogPosts';
 import Pagination from '@/components/Pagination';
+import { PAGE_SIZE } from '@/constants/pagination';
 
-const PAGE_SIZE = 3;
+// const PAGE_SIZE = 3;
 
 export default async function BlogPage({
   searchParams,

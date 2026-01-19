@@ -1,6 +1,7 @@
 const STRAPI_URL = process.env.STRAPI_URL;
 const STRAPI_API_TOKEN = process.env.STRAPI_API_TOKEN;
 import { Service } from '@/types/Service';
+import { API_ENDPOINTS } from '../constants/api';
 
 interface StrapiResponse<T> {
   data: T[];
@@ -8,7 +9,7 @@ interface StrapiResponse<T> {
 
 export async function getServices(): Promise<Service[]> {
   try {
-    const res = await fetch(`${STRAPI_URL}/api/services-plural?populate=*`, {
+    const res = await fetch(`${STRAPI_URL}${API_ENDPOINTS.SERVICES}?populate=*`, {
       headers: {
         Authorization: `Bearer ${STRAPI_API_TOKEN}`,
       },

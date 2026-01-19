@@ -1,6 +1,6 @@
 const STRAPI_URL = process.env.STRAPI_URL;
 const STRAPI_API_TOKEN = process.env.STRAPI_API_TOKEN;
-import { BlogPosts } from '@/types/BlogPosts';
+import { API_ENDPOINTS } from '../constants/api';
 
 interface StrapiResponse<T> {
   data: T[];
@@ -16,7 +16,7 @@ export async function getBlogPosts(page = 1, pageSize = 5, search = '') {
     query.append('filters[title][$containsi]', search);
   }
 
-  const res = await fetch(`${process.env.STRAPI_URL}/api/blog-posts-plural?${query.toString()}`, {
+  const res = await fetch(`${process.env.STRAPI_URL}${API_ENDPOINTS.BLOGS}?${query.toString()}`, {
     cache: 'no-store',
   });
 
