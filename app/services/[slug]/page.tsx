@@ -14,9 +14,9 @@ export default async function ServiceDetailsPage({ params }: ServiceDetailsPageP
   const { title, description, price, image, icon } = service;
 
   return (
-    <section className="px-6 py-16 max-w-5xl mx-auto">
+    <section className="px-6 py-16 max-w-5xl mx-auto" aria-labelledby="service-title">
       {/* Header */}
-      <div className="flex items-center gap-4 mb-6">
+      <header className="flex items-center gap-4 mb-6" id="service-title">
         {icon?.url && (
           <Image
             src={`${STRAPI_URL}${icon.url}`}
@@ -28,7 +28,7 @@ export default async function ServiceDetailsPage({ params }: ServiceDetailsPageP
         )}
 
         <h1 className="text-4xl font-bold">{title}</h1>
-      </div>
+      </header>
 
       {/* Image */}
       {image?.url && (
@@ -43,10 +43,19 @@ export default async function ServiceDetailsPage({ params }: ServiceDetailsPageP
       )}
 
       {/* Description */}
-      <p className="text-lg text-gray-700 leading-relaxed mb-6">{description}</p>
+      <p className="text-lg text-gray-700 leading-relaxed mb-6" service-title>
+        {description}
+      </p>
 
       {/* Price */}
-      {price && <div className="text-2xl font-semibold text-blue-600">Pay only ${price}</div>}
+      {price && (
+        <div
+          className="text-2xl font-semibold text-blue-600"
+          aria-label={`Service price ${price} dollars`}
+        >
+          Pay only ${price}
+        </div>
+      )}
     </section>
   );
 }

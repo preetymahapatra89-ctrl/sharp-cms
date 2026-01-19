@@ -23,29 +23,36 @@ export default async function BlogPage({
       <h1 className="text-3xl font-extrabold mb-6">Blogs</h1>
 
       {/* Search */}
-      <form className="mb-8">
+      <form className="mb-8" role="search" aria-label="Search blog posts">
         <input
           name="search"
           defaultValue={searchQuery}
           placeholder="Search blogs..."
+          aria-label="Search blogs"
           className="w-full border px-4 py-2 rounded"
         />
       </form>
 
-      <ul className="space-y-6">
+      <ul className="space-y-6" aria-label="Blog posts list">
         {blogs.length === 0 && <p className="text-gray-500">No blogs found.</p>}
 
         {blogs.map((blog: BlogPosts) => (
           <li key={blog.documentId ?? blog.id} className="border-b pb-4">
-            <h2 className="text-xl font-semibold mb-1">{blog.title}</h2>
+            <article aria-labelledby={`blog-title-${blog.title}`}>
+              <h2 className="text-xl font-semibold mb-1">{blog.title}</h2>
 
-            <p className="text-xs text-gray-500 mb-2">
-              Published At {new Date(blog.publishedAt).toLocaleDateString('en-IN')}
-            </p>
+              <p className="text-xs text-gray-500 mb-2">
+                Published At {new Date(blog.publishedAt).toLocaleDateString('en-IN')}
+              </p>
 
-            <Link href={`/blog/${blog.slug}`} className="text-blue-600 hover:underline">
-              Read More →
-            </Link>
+              <Link
+                href={`/blog/${blog.slug}`}
+                className="text-blue-600 hover:underline"
+                aria-label={`Read more about ${blog.title}`}
+              >
+                Read More →
+              </Link>
+            </article>
           </li>
         ))}
       </ul>

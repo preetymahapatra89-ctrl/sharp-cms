@@ -2,7 +2,7 @@ import { render, screen } from '@testing-library/react';
 import BlogPage from './page';
 import { getBlogPosts } from '@/lib/get-blogs';
 
-// ✅ mock server function
+// mock server function
 jest.mock('@/lib/get-blogs', () => ({
   getBlogPosts: jest.fn(),
 }));
@@ -26,7 +26,7 @@ const mockBlogs = [
 
 describe('BlogPage', () => {
   it('renders blogs with pagination', async () => {
-    // ✅ mock API response
+    // mock API response
     (getBlogPosts as jest.Mock).mockResolvedValue({
       blogs: mockBlogs,
       pagination: {
@@ -37,14 +37,14 @@ describe('BlogPage', () => {
       },
     });
 
-    // ✅ render server component
+    // render server component
     const page = await BlogPage({
       searchParams: Promise.resolve({ page: '1' }),
     });
 
     render(page);
 
-    // ✅ assertions
+    // assertions
     expect(screen.getByText('Blogs')).toBeInTheDocument();
     expect(screen.getByText('First Blog')).toBeInTheDocument();
     expect(screen.getByText('Second Blog')).toBeInTheDocument();

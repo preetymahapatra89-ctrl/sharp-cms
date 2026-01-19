@@ -14,6 +14,7 @@ export default async function Header() {
                  gap-3
                  px-4 md:px-12 py-3
                  bg-yellow-400 border-b-4 border-blue-700 shadow-md"
+      aria-label="Site header"
     >
       {/* LEFT */}
       <div className="flex items-center justify-between w-full md:w-auto">
@@ -39,15 +40,18 @@ export default async function Header() {
 
         {/* MOBILE MENU BUTTON */}
         <div className="flex items-center gap-3">
-          <NavMenu />
+          <NavMenu aria-label="Open navigation menu" />
         </div>
       </div>
 
       {/* DESKTOP NAV */}
-      <nav className="hidden md:block">
+      <nav className="hidden md:block" aria-label="Primary navigation">
         <ul className="flex items-center gap-6">
           {['/', '/about', '/services', '/blog', '/contact'].map((path, i) => (
-            <li key={path}>
+            <li
+              key={path}
+              aria-label={`Go to ${['Home', 'About', 'Services', 'Blog', 'Contact'][i]} page`}
+            >
               <a href={path} className="font-semibold text-blue-800 hover:text-blue-600 transition">
                 {['Home', 'About', 'Services', 'Blog', 'Contact'][i]}
               </a>

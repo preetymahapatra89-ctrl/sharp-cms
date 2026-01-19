@@ -15,8 +15,10 @@ export default async function MemberDetailsPage({ params }: MemberDetailsPagePro
   const { name, Bio, designation, photo, publishedAt } = member;
 
   return (
-    <main className="max-w-3xl mx-auto px-4 py-10">
-      <h1 className="text-3xl font-extrabold mb-2">{name}</h1>
+    <main className="max-w-3xl mx-auto px-4 py-10" aria-labelledby="member-name">
+      <h1 className="text-3xl font-extrabold mb-2" id="member-name">
+        {name}
+      </h1>
       {photo?.url && (
         <Image
           src={`${STRAPI_URL}${photo.url}`}
@@ -24,14 +26,17 @@ export default async function MemberDetailsPage({ params }: MemberDetailsPagePro
           width={200}
           height={200}
           className="max-h-200 object-cover rounded-xl mb-8"
+          aria-label={`Profile image of ${name}`}
           unoptimized
         />
       )}
 
-      <p className="text-lg text-gray-600 mb-4">Designation: {designation}</p>
+      <p className="text-lg text-gray-600 mb-4" aria-label="Member designation">
+        Designation: {designation}
+      </p>
 
       {publishedAt && (
-        <p className="text-sm text-gray-500 mb-6">
+        <p className="text-sm text-gray-500 mb-6" aria-label="Member Joining Date">
           Joined on{' '}
           {new Date(publishedAt).toLocaleDateString('en-IN', {
             day: 'numeric',
@@ -41,7 +46,7 @@ export default async function MemberDetailsPage({ params }: MemberDetailsPagePro
         </p>
       )}
 
-      <section className="prose max-w-none">
+      <section className="prose max-w-none" aria-label="Member biography">
         <p>{Bio}</p>
       </section>
     </main>
