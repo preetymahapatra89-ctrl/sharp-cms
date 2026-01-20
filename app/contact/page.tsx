@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { API_ENDPOINTS } from '../../constants/api';
 
 const STRAPI_URL = process.env.NEXT_PUBLIC_STRAPI_URL;
 
@@ -8,8 +9,8 @@ export default function ContactPage() {
   const [formData, setFormData] = useState({
     name: '',
     email: '',
-    /*     subject: '',
-     */ message: '',
+    /*     subject: '', */
+    message: '',
   });
 
   const [loading, setLoading] = useState(false);
@@ -24,18 +25,18 @@ export default function ContactPage() {
     setLoading(true);
 
     try {
-      const res = await fetch(`${STRAPI_URL}/api/contact-messages-plural`, {
+      const res = await fetch(`${STRAPI_URL}${API_ENDPOINTS.CONTACT}`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ data: formData }),
       });
 
-      if (!res.ok) throw new Error('Failed');
+      if (!res.ok) throw new Error('Faled to send contact form data.');
 
       setSuccess(true);
       setFormData({ name: '', email: '', message: '' });
-    } catch (error) {
-      alert('Something went wrong!');
+    } catch {
+      throw new Error('Something error ocurred.');
     } finally {
       setLoading(false);
     }
@@ -68,14 +69,6 @@ export default function ContactPage() {
           required
           className="w-full p-3 border rounded"
         />
-
-        {/* <input
-          name="subject"
-          placeholder="Subject"
-          value={formData.subject}
-          onChange={handleChange}
-          className="w-full p-3 border rounded"
-        /> */}
 
         <textarea
           name="message"

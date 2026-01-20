@@ -7,7 +7,7 @@ const STRAPI_URL = process.env.STRAPI_URL;
 export default async function MemberDetailsPage({ params }: MemberDetailsPageProps) {
   const { documentId } = await params;
   const member = await getMember(documentId);
-  console.log('ghgh', member);
+
   if (!member) {
     notFound();
   }
