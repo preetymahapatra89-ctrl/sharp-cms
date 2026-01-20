@@ -1,4 +1,6 @@
 import { API_ENDPOINTS } from '../constants/api';
+import { notFound } from 'next/navigation';
+
 const STRAPI_URL = process.env.STRAPI_URL;
 
 export async function getMember(documentId: string) {
@@ -8,11 +10,15 @@ export async function getMember(documentId: string) {
     });
 
     if (!res.ok) {
-      return null;
+      throw new Error('Strapi fetch member details API error.');
     }
     const json = await res.json();
-    return json.data || null;
-  } catch (err) {
-    console.log(err);
+    // No data → 404 page
+    if (!json?.data || json.data.length === 0) {
+      notFound();
+    }
+    return json.data;
+  } catch {
+    throw new Error('Failed to fetch member details.');
   }
 }

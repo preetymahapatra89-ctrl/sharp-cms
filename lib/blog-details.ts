@@ -1,4 +1,6 @@
 import { API_ENDPOINTS } from '../constants/api';
+import { notFound } from 'next/navigation';
+
 const STRAPI_URL = process.env.STRAPI_URL;
 
 export async function getBlog(slug: string) {
@@ -11,11 +13,16 @@ export async function getBlog(slug: string) {
     );
 
     if (!res.ok) {
-      return null;
+      throw new Error('Strapi fetch blogs details API error.');
     }
     const json = await res.json();
-    return json.data?.[0] || null;
-  } catch (err) {
-    console.log(err);
+
+    // No data → 404 page
+    if (!json?.data || json.data.length === 0) {
+      notFound();
+    }
+    return json.data[0];
+  } catch {
+    throw new Error('Failed to fetch blog details.');
   }
 }

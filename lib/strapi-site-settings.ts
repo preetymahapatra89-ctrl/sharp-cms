@@ -1,4 +1,5 @@
 import { API_ENDPOINTS } from '../constants/api';
+
 const STRAPI_URL = process.env.STRAPI_URL;
 
 export async function getSiteSettings(preview = false) {
@@ -11,10 +12,10 @@ export async function getSiteSettings(preview = false) {
       cache: preview ? 'no-store' : 'force-cache',
     });
     if (!res.ok) {
-      throw new Error('Failed to fetch site settings');
+      throw new Error('Strapi fetch site settings API error.');
     }
     return res.json();
-  } catch (err) {
-    console.log(err);
+  } catch {
+    throw new Error('Failed to fetch site settings.');
   }
 }

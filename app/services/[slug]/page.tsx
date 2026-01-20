@@ -43,7 +43,7 @@ export default async function ServiceDetailsPage({ params }: ServiceDetailsPageP
       )}
 
       {/* Description */}
-      <p className="text-lg text-gray-700 leading-relaxed mb-6" service-title>
+      <p className="text-lg text-gray-700 leading-relaxed mb-6" aria-label="Service descripton">
         {description}
       </p>
 
