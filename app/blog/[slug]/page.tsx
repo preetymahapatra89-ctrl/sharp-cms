@@ -24,7 +24,7 @@ export default async function BlogDetailsPage({ params }: BlogDetailsPageProps) 
       {/* Image */}
       {Photo?.url && (
         <Image
-          src={`${STRAPI_URL}${Photo.url}`}
+          src={`${Photo.url}`}
           alt={Photo.alternativeText || title}
           width={300}
           height={300}

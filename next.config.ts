@@ -5,9 +5,12 @@ const nextConfig: NextConfig = {
   images: {
     remotePatterns: [
       {
-        protocol: 'http',
+        /* protocol: 'http',
         hostname: 'localhost',
-        port: '1337',
+        port: '1337', 
+        */
+        protocol: 'https',
+        hostname: 'loved-basketball-ffd59e3dd7.strapiapp.com',
         pathname: '/uploads/**',
       },
     ],

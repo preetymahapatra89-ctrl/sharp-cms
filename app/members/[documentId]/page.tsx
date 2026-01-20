@@ -21,7 +21,7 @@ export default async function MemberDetailsPage({ params }: MemberDetailsPagePro
       </h1>
       {photo?.url && (
         <Image
-          src={`${STRAPI_URL}${photo.url}`}
+          src={`${photo.url}`}
           alt={name}
           width={200}
           height={200}

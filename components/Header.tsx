@@ -20,7 +20,7 @@ export default async function Header() {
       <div className="flex items-center justify-between w-full md:w-auto">
         <div className="flex items-center gap-x-3">
           <Image
-            src={`${STRAPI_URL}${settings.data.Logo.formats.thumbnail.url}`}
+            src={`${settings.data.Logo.formats.thumbnail.url}`}
             alt="Website Logo"
             width={96}
             height={96}

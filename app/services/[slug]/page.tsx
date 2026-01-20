@@ -19,7 +19,7 @@ export default async function ServiceDetailsPage({ params }: ServiceDetailsPageP
       <header className="flex items-center gap-4 mb-6" id="service-title">
         {icon?.url && (
           <Image
-            src={`${STRAPI_URL}${icon.url}`}
+            src={`${icon.url}`}
             alt={icon.alternativeText || title}
             width={icon.width || 48}
             height={icon.height || 48}
@@ -33,7 +33,7 @@ export default async function ServiceDetailsPage({ params }: ServiceDetailsPageP
       {/* Image */}
       {image?.url && (
         <Image
-          src={`${STRAPI_URL}${image.url}`}
+          src={`${image.url}`}
           alt={image.alternativeText || title}
           width={300}
           height={300}

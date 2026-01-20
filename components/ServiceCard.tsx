@@ -14,7 +14,7 @@ export default function ServiceCard({ service }: { service: Service }) {
         <div className="bg-white rounded-xl shadow-md p-6 hover:shadow-lg transition">
           {service.icon && (
             <Image
-              src={`${STRAPI_URL}${service.icon.url}`}
+              src={`${service.icon.url}`}
               alt={service.icon.alternativeText || service.title}
               width={service.icon.width || 64}
               height={service.icon.height || 64}
