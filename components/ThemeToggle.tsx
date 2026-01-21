@@ -20,8 +20,8 @@ export default function ThemeToggle() {
     <button
       type="button"
       onClick={() => setTheme(isDark ? 'light' : 'dark')}
-      className="px-4 py-2 rounded-md bg-gray-200 dark:bg-gray-800 dark:text-white"
       aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
+      className="px-4 py-2 rounded-md bg-gray-200 dark:bg-gray-800 dark:text-white"
       aria-pressed={isDark}
     >
       {isDark ? '🌞' : '🌙'}
