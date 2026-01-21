@@ -2,6 +2,8 @@ import { getServices } from '../../lib/get-services';
 import ServiceCard from '../../components/ServiceCard';
 import { Service } from '@/types/Service';
 
+export const dynamic = 'force-dynamic';
+
 export default async function ServicesPage() {
   const services: Service[] = await getServices();
   return (
